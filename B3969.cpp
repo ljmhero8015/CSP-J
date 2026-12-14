@@ -1,9 +1,9 @@
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long; 
-const int N = 1e6 + 10;
+const int MAXN = 1e6 + 10;
 
-int p[N];
+int p[MAXN];
 
 int main() {
     int n, b;
