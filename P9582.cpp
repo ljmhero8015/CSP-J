@@ -1,9 +1,9 @@
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
-const int N = 2005, A = 15;
+const int MAXN = 2005, A = 15;
 
-int a[N][N], c[A];
+int a[MAXN][MAXN], c[A];
 
 int main() {
     int n, m;
