@@ -1,24 +1,23 @@
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
-const int MAXN = 1e4 + 10;
-const int MAXM = 1e6 + 10;
 
-int d[MAXN], u[MAXM], v[MAXM];
+int n, m;
+int u[100010], v[100010];
+ll ans;
+int deg[10010]; // deg[i] 节点i的度数
 
 int main() {
-    int n, m;
-    ll ans = 0;
     cin >> n >> m;
-    memset(d, 0, sizeof(d));
-    for (int i = 0; i < m; i++) {
+    for (int i = 1; i <= m; i++) {
         cin >> u[i] >> v[i];
-        d[u[i]]++;
-        d[v[i]]++;
+        deg[u[i]]++;
+        deg[v[i]]++;
     }
-    for (int i = 0; i < m; i++) {
-        if (d[u[i]] > 1 && d[v[i]] > 1) ans += (d[u[i]] - 1) * (d[v[i]] - 1) * 2;
+    for (int i = 1; i <= m; i++) {
+        int x = u[i], y = v[i];
+        ans += 2 * (deg[x] - 1) * (deg[y] - 1);
     }
-    cout << ans;
+    cout << ans << endl;
     return 0;
 }
