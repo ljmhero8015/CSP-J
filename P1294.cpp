@@ -1,37 +1,37 @@
 #include <bits/stdc++.h>
 using namespace std;
-const int MAXN = 1010;
+using ll = long long;
 
-int g[MAXN][MAXN];
-bool vis[MAXN];
-int MAXD = 0;
-int n;
+int n, m;
+int g[50][50];
+bool vis[50];
+ll ans;
 
-void dfs(int st, int sum) {
-    MAXD = max(MAXD, sum); 
+void f(int u, ll sum) {
+    ans = max(ans, sum);
     for (int i = 1; i <= n; i++) {
-        if (g[st][i] && !vis[i]) {
-            vis[i] = 1;
-            dfs(i, sum + g[st][i]);
-            vis[i] = 0;
+        if (g[u][i] != -1 && !vis[i]) {
+            vis[i] = true;
+            f(i, sum + g[u][i]);
+            vis[i] = false;
         }
     }
 }
 
 int main() {
-    int m;
     cin >> n >> m;
+    memset(g, -1, sizeof(g));
     for (int i = 1; i <= m; i++) {
-        int x, y, z;
-        cin >> x >> y >> z;
-        g[x][y] = z;
-        g[y][x] = z;
+        int u, v, w;
+        cin >> u >> v >> w;
+        g[u][v] = w;
+        g[v][u] = w;
     }
     for (int i = 1; i <= n; i++) {
-        vis[i] = 1;
-        dfs(i, 0);
-        vis[i] = 0;
+        vis[i] = true;
+        f(i, 0);
+        vis[i] = false;
     }
-    cout << MAXD << endl;
+    cout << ans;
     return 0;
 }
